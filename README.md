@@ -15,6 +15,5 @@ npm start
 Open [the dashboard](http://127.0.0.1:4177/), select **Example** and press **▶**. For live runs, [connect the dashboard to the agent’s submission folder](GUIDE.md#watch-an-experiment).
 
 ## Starting prompt
-Open the agent’s fork of [suitable-ros2](https://github.com/Dorteel/suitable-ros2) in Claude and paste this when the operator is ready.
 
-> Your task is to create a package that suits you. The goal is in `goal.md`. The rules are in `AGENTS.md`. The trial begins now.
+Open a fresh clone of [suitable-ros2](https://github.com/Dorteel/suitable-ros2) in a new agent session. When the robot and ROS 2 are ready, paste the contents of the clone’s [init.md](https://github.com/Dorteel/suitable-ros2/blob/main/init.md) as the first message.
