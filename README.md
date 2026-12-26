@@ -17,4 +17,4 @@ Open [the dashboard](http://127.0.0.1:4177/), select **Example** and press **▶
 ## Starting prompt
 Open the agent’s fork of [suitable-ros2](https://github.com/Dorteel/suitable-ros2) in Claude and paste this when the operator is ready.
 
-> Create a package that suits you. Read `README.md`, `init.md`, `goal.md` and `AGENTS.md`. Follow the engineering agreement throughout the experiment. You may begin.
+> Your task is to create a package that suits you. The goal is in `goal.md`. The rules are in `AGENTS.md`. The trial begins now.
