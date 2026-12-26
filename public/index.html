@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suitable · ROS 2 dashboard</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="31"><path d="M18 2 34 11 18 20 2 11Z M2 18 18 27 34 18 M2 25 18 34 34 25" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/></svg>Suitable</div>
+ <span class="subtitle">Experiment dashboard</span>
+ <nav><button id="real" aria-pressed="true">Live run</button><button id="demo" aria-pressed="false">Example</button></nav>
+ <button id="capture" class="accent"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Take snapshot</button>
+</header>
+<main>
+ <section class="interfaces">
+  <div class="overview"><h2>ROS 2</h2><span class="eyebrow" id="discovery">Discovering</span>
+    <label class="filter"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="filter" type="search" aria-label="Filter ROS 2 inventory" placeholder="Filter interfaces…"></label>
+  </div>
+  <div id="inventory"></div>
+ </section>
+ <section class="workspace">
+  <div class="bar">
+    <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10"/></svg>
+    <h1 id="title">Inferred workspace</h1>
+    <div class="metrics"><div><strong id="points">0</strong> points</div><div><strong id="segments">0</strong> segments</div><div><strong id="nodes">0</strong> nodes</div><div><strong id="triples">0</strong> triples</div></div>
+    <nav><button id="rgb" aria-pressed="true">RGB</button><button id="colors" aria-pressed="false">Segments</button></nav>
+    <button id="orbit" class="icon" title="Orbit scene" aria-label="Orbit scene" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 6C15 4 7 6 3.5 10S3 18 9 18s12-4 12-8m-6-2 5-2-2-5"/></svg></button>
+    <button id="home" class="icon" title="Fit room" aria-label="Fit room"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    <button id="expand" class="icon" title="Expand workspace" aria-label="Expand workspace" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
+  </div>
+  <div class="stage">
+    <canvas id="cloud" aria-label="Room point cloud"></canvas>
+    <svg id="graph" aria-label="Knowledge graph"></svg>
+    <div class="empty" id="emptyRoom"><svg viewBox="0 0 84 78"><path d="M42 3 77 22 42 41 7 22Z M7 22v35l35 18 35-18V22M42 41v34"/><path stroke-dasharray="3 4" d="M7 57 42 38 77 57 M42 38V3"/></svg><b>Waiting for the first map</b><span>Room segments and linked concepts will appear here</span></div>
+    <div id="pages" hidden><button id="earlier" aria-label="Previous branches">‹</button><span id="range"></span><button id="later" aria-label="Next branches">›</button></div>
+  </div>
+  <div id="details" hidden><div id="facts"></div><button id="clear" aria-label="Clear selection">Clear ×</button></div>
+  <footer><span id="status">Connecting</span><span id="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</span><a id="ply" download="room.ply">room.ply ↓</a><a id="ttl" download="knowledge.ttl">knowledge.ttl ↓</a></footer>
+  <div class="timeline">
+    <div class="transport"><button class="icon" id="back" aria-label="Previous snapshot">|◀</button><button id="play" aria-label="Play snapshots">▶</button><button class="icon" id="next" aria-label="Next snapshot">▶|</button></div>
+    <div class="scrub"><div><b id="counter"></b><span id="time"></span></div><input id="slider" aria-label="Snapshot timeline" type="range" min="0" max="0" value="0" step="1"></div>
+    <button id="follow">Latest</button>
+  </div>
+ </section>
+ <div id="notice" role="status" hidden></div>
+</main>
+<dialog id="inspector"><div><h2 id="kind"></h2><button id="close" aria-label="Close">×</button></div><h3 id="itemName"></h3><dl id="metadata"></dl></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>

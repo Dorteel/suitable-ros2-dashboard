@@ -1,0 +1,22 @@
+{
+  "name": "suitable-ros2-dashboard",
+  "version": "0.1.0",
+  "description": "Local ROS 2 inventory and interactive 3D room and knowledge graph replay",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": "github:Dorteel/suitable-ros2-dashboard",
+  "engines": { "node": ">=18.18" },
+  "bin": { "suitable-ros2-dashboard": "server.js" },
+  "files": [
+    "server.js", "config.js", "history.js", "model.js", "sample.js",
+    "discovery.js", "discover.py", "public/"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "n3": "^2.13.12"
+  }
+}

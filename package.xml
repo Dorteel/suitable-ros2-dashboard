@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>suitable_ros2_dashboard</name>
+  <version>0.1.0</version>
+  <description>Local ROS 2 inventory, interactive 3D room and knowledge graph replay.</description>
+  <maintainer email="16238582+Dorteel@users.noreply.github.com">Dorteel</maintainer>
+  <license>All rights reserved</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>npm</build_depend>
+  <depend>nodejs</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <test_depend>example_interfaces</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

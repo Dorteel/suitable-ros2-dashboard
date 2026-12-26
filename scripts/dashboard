@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -e
+app="$(dirname "$0")/../../share/suitable_ros2_dashboard/app"
+exec node "$app/server.js" "$@"
