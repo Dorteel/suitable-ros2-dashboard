@@ -31,11 +31,11 @@ ros2 run suitable_ros2_dashboard dashboard
 
 ## Watch an experiment
 
-For the [Suitable ROS 2 starter](https://github.com/Dorteel/suitable-ros2), run the following in a shell with the dashboard installed. Replace the paths with the local checkout of the agent's fork and a fresh operator archive.
+For the [Suitable ROS 2 starter](https://github.com/Dorteel/suitable-ros2-experiments), run the following in a shell with the dashboard installed. Replace the paths with the local checkout of the agent's workspace and a fresh operator archive.
 
 ```bash
 ROS_DOMAIN_ID=42 ros2 run suitable_ros2_dashboard dashboard \
-  /path/to/agent-fork/submission /path/to/operator/history/run-01
+  /path/to/agent-workspace/submission /path/to/operator/history/run-01
 ```
 
 The same options work with `npm start --` in the dashboard checkout or with the installed `suitable-ros2-dashboard` command.
