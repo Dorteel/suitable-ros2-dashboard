@@ -19,7 +19,31 @@ try{
 if(config.help){console.log(help);process.exit(0);}
 const {input,history,port,offline}=config;
 const host='127.0.0.1:'+port;
-const snapshots=archive(input,history,baseline);
+let snapshots=archive(input,history,baseline);
+let watching=fs.realpathSync(input);
+const histories=new Map([[watching,history]]);
+let revision=0;
+// A local operator can change the source without giving the page a filesystem browser.
+function connect(folder){
+  if(typeof folder!=='string'||!path.isAbsolute(folder))throw Error('Paste an absolute folder path on this workstation.');
+  let dir=path.resolve(folder);
+  if(path.basename(dir)!=='submission')dir=path.join(dir,'submission');
+  if(!fs.existsSync(dir)||!fs.lstatSync(dir).isDirectory())throw Error('No submission directory here. Check the game folder.');
+  dir=fs.realpathSync(dir);
+  for(const name of ['room.ply','knowledge.ttl']){
+    const file=path.join(dir,name);
+    if(!fs.existsSync(file)||!fs.lstatSync(file).isFile())throw Error('Expected a regular '+name+' file in submission.');
+  }
+  if(dir!==watching){
+    const target=histories.get(dir)??settings([dir]).history;
+    const next=archive(dir,target,baseline);
+    histories.set(dir,target);
+    snapshots=next;
+    watching=dir;
+    revision++;
+  }
+  watch();
+}
 let warning='';
 function watch(){
   try{snapshots.capture();warning='';}
@@ -39,15 +63,28 @@ const server=http.createServer((req,res)=>{
   try{
     if(req.headers.host!==host)return send('Invalid host','json',403);
     const url=req.url;
-    if(req.method==='POST'&&url==='/capture'){
+    if(req.method==='POST'&&(url==='/capture'||url==='/connect')){
       if(req.headers.origin!=='http://'+host||req.headers['x-suit-up']!=='snapshot')return send('Invalid request','json',403);
+      if(url==='/connect'){
+        let body='';
+        req.setEncoding('utf8');
+        req.on('data',chunk=>{if(body.length<=8192)body+=chunk;});
+        req.on('end',()=>{
+          try{
+            if(body.length>8192)throw Error('Folder path too long.');
+            connect(JSON.parse(body).folder);
+            send({watching,revision});
+          }catch(e){send({error:e.message.slice(0,200)},'json',400);}
+        });
+        return;
+      }
       const saved=snapshots.capture(true);
       warning='';
       return send({saved});
     }
     if(req.method!=='GET')return send('Invalid method','json',405);
     if(url==='/ros')return send(inventory());
-    if(url==='/history')return send({list:snapshots.list,warning});
+    if(url==='/history')return send({list:snapshots.list,warning,watching,revision});
     if(['/', '/app.js','/style.css','/inventory.js','/branches.js'].includes(url)){
       const name=url==='/'?'index.html':url.slice(1);
       return send(fs.readFileSync(path.join(here,'public',name)),name.split('.')[1]);

@@ -41,18 +41,31 @@ export function archive(input,folder,starter){
   if(!list.length)save(starter,'Empty',null);
   const marker=path.join(input,'ready');
   let last=list.at(-1).ready;
+  let waitingSince;
+  const initial=files.map(f=>path.join(input,f)).map(file=>fs.existsSync(file)?stamp(metadata(file)):null);
   function capture(manual=false){
     const paths=files.map(f=>path.join(input,f));
     const signal=fs.existsSync(marker)?metadata(marker):null;
     const tag=signal?stamp(signal):null;
-    if(!manual&&(!signal||last===tag))return false;
-    const before=paths.map(metadata);
-    if(!manual&&before.some(s=>s.mtimeNs>signal.mtimeNs))return false;
+    const before=paths.map(file=>{
+      if(!fs.existsSync(file))throw Error('Missing '+path.basename(file)+'. Check the watched submission folder.');
+      return metadata(file);
+    });
+    const newer=signal && before.some(s=>s.mtimeNs>signal.mtimeNs);
+    if(!manual&&(!signal||last===tag||newer)){
+      if(newer||before.some((s,i)=>stamp(s)!==initial[i])){
+        waitingSince??=Date.now();
+        if(Date.now()-waitingSince>5000)throw Error('Waiting for submission/ready. Mark the pair ready after both files are closed.');
+      }
+      return false;
+    }
     const pair=paths.map(f=>fs.readFileSync(f));
     if(paths.some((p,i)=>stamp(metadata(p))!==stamp(before[i]))||
         (signal&&stamp(metadata(marker))!==tag))throw Error('Files changed during capture. Retry after both writes finish.');
     const saved=save(pair,manual?'Manual':'Checkpoint',tag);
     last=tag;
+    waitingSince=undefined;
+    before.forEach((s,i)=>{initial[i]=stamp(s);});
     return saved;
   }
   return {list,capture,dir};

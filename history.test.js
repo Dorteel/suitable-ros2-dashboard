@@ -48,3 +48,18 @@ test('ready snapshots survive edits and restart, manual capture, invalid pairs a
   assert.deepEqual(fs.readFileSync(path.join(run.dir(1),'room.ply')),example(1)[0]);
   assert.equal(run.list[0].nodes,0);
 });
+
+test('a missing input raises a warning even without a new marker and recovers',t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'suitable-link-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const [ply,ttl]=example(2);
+  fs.writeFileSync(path.join(root,'room.ply'),ply);
+  const run=archive(root,path.join(root,'history'),baseline);
+  assert.throws(()=>run.capture(),/Missing knowledge.ttl/);
+  fs.writeFileSync(path.join(root,'knowledge.ttl'),ttl);
+  fs.writeFileSync(path.join(root,'ready'),'1');
+  assert.equal(run.capture(),true);
+  fs.unlinkSync(path.join(root,'room.ply'));
+  assert.throws(()=>run.capture(),/Missing room.ply/);
+  assert.equal(run.list.length,2);
+});

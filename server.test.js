@@ -40,3 +40,40 @@ test('serve offline example, reject cross-origin capture and archive a live pair
   assert.equal((await get('/run/1/graph.json')).segmentCount,3);
   assert.equal((await fetch(url+'/source.txt')).status,404);
 });
+
+test('switch live source, follow checkpoints and reject a broken connection',{timeout:20000},async t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'suitable-watch-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const socket=net.createServer();
+  socket.listen(0,'127.0.0.1');
+  await once(socket,'listening');
+  const port=socket.address().port;
+  await new Promise(resolve=>socket.close(resolve));
+  const child=spawn(process.execPath,['server.js','--offline','--port',String(port)],{
+    cwd:new URL('.',import.meta.url),env:{...process.env,XDG_STATE_HOME:root},stdio:['ignore','pipe','inherit']});
+  t.after(()=>child.kill());
+  await once(child.stdout,'data');
+  const url='http://127.0.0.1:'+port,dir=path.join(root,'game folder','submission');
+  const connect=(folder,origin=url)=>fetch(url+'/connect',{method:'POST',
+    headers:{origin,'X-Suit-Up':'snapshot'},body:JSON.stringify({folder})});
+  const read=async()=>await (await fetch(url+'/history')).json();
+  const original=(await read()).watching;
+  assert.equal((await connect(dir)).status,400);
+  assert.equal((await read()).watching,original);
+  fs.mkdirSync(dir,{recursive:true});
+  const write=i=>example(i).forEach((data,k)=>fs.writeFileSync(path.join(dir,['room.ply','knowledge.ttl'][k]),data));
+  write(0);
+  assert.equal((await connect(dir,'https://invalid.example')).status,403);
+  assert.equal((await connect(path.dirname(dir))).status,200);
+  assert.equal((await read()).watching,fs.realpathSync(dir));
+  for(const i of [1,2]){
+    write(i);
+    fs.writeFileSync(path.join(dir,'ready'),String(i));
+    for(let n=0;n<40&&(await read()).list.length<=i;n++)await new Promise(r=>setTimeout(r,100));
+    assert.equal((await read()).list.length,i+1);
+  }
+  assert.equal((await connect(original)).status,200);
+  assert.equal((await read()).list.length,1);
+  assert.equal((await connect(dir)).status,200);
+  assert.equal((await read()).list.length,3);
+});

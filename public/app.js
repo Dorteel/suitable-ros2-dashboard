@@ -107,9 +107,37 @@ async function show(i,reset=false){
     notice(sample?'':lastStatus);
   }catch(e){pause();notice(e.message);}
 }
+let sourcePath='',sourceRevision=-1,poll=0;
+$('connect').onclick=()=>{
+  $('folderWarning').hidden=true;
+  $('folderPath').value=sourcePath;
+  $('folderDialog').showModal();
+  $('folderPath').focus();
+  $('folderPath').select();
+};
+$('cancelFolder').onclick=()=>$('folderDialog').close();
+$('folderForm').onsubmit=async event=>{
+  event.preventDefault();
+  try{
+    await read('/connect',{method:'POST',headers:{'X-Suit-Up':'snapshot','Content-Type':'application/json'},
+      body:JSON.stringify({folder:$('folderPath').value.trim()})});
+    $('folderDialog').close();
+    pause();sample=false;following=true;await refresh(true);
+  }catch(error){
+    $('folderWarning').textContent=error.message;
+    $('folderWarning').hidden=false;
+  }
+};
 async function refresh(force=false){
   try{
-    const result=await read('/history'),old=history.length;
+    const turn=++poll,result=await read('/history'),old=history.length;
+    if(turn!==poll)return;
+    if(sourcePath!==result.watching||sourceRevision!==result.revision){
+      sourcePath=result.watching;sourceRevision=result.revision;
+      $('source').textContent=sourcePath;
+      $('source').title=sourcePath;
+      if(!sample){pause();request++;following=true;force=true;}
+    }
     history=result.list;lastStatus=result.warning;
     if(sample)return;
     if(force||index<0||(following&&old!==count()))await show(count()-1,force);

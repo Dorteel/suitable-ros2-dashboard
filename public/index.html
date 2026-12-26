@@ -4,7 +4,8 @@
 <body>
 <header>
  <div class="brand"><svg viewBox="0 0 36 36" width="31"><path d="M18 2 34 11 18 20 2 11Z M2 18 18 27 34 18 M2 25 18 34 34 25" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"/></svg>Suitable</div>
- <span class="subtitle">Experiment dashboard</span>
+ <button id="connect" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11Z"/></svg>Connect folder</button>
+ <span class="subtitle" id="source"></span>
  <nav><button id="real" aria-pressed="true">Live run</button><button id="demo" aria-pressed="false">Example</button></nav>
  <button id="capture" class="accent"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Take snapshot</button>
 </header>
@@ -41,6 +42,16 @@
  </section>
  <div id="notice" role="status" hidden></div>
 </main>
+<dialog id="folderDialog" aria-labelledby="folderTitle">
+ <form id="folderForm">
+  <div><h2 id="folderTitle">Connect a game folder</h2><button id="cancelFolder" type="button" aria-label="Close folder dialog">×</button></div>
+  <p>Paste the full path to the game or its <code>submission</code> folder on this computer.</p>
+  <input id="folderPath" type="text" aria-label="Game folder path" placeholder="/home/user/suitable-ros2-locobuky-claude-opus" autocomplete="off" required>
+  <p id="folderWarning" role="alert" hidden></p>
+  <p>Live updates use <code>room.ply</code> and <code>knowledge.ttl</code>. Each update appears after the agent writes <code>ready</code>. Switching folders changes the live source for all tabs on this server.</p>
+  <div><button class="accent" type="submit">Connect and follow</button></div>
+ </form>
+</dialog>
 <dialog id="inspector"><div><h2 id="kind"></h2><button id="close" aria-label="Close">×</button></div><h3 id="itemName"></h3><dl id="metadata"></dl></dialog>
 <script type="module" src="/app.js"></script>
 </body></html>

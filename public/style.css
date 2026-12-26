@@ -110,3 +110,11 @@ body.expanded .interfaces,[hidden]{display:none!important}
 #graph g[role]:hover text:not(.number){fill:var(--mint)}
 #graph text.relation{fill:#b5cce0}
 @media(min-width:765px) and (max-width:885px){.bar{gap:4px;padding-inline:8px}.metrics{gap:6px}.bar .icon{min-width:25px;padding:3px}}
+
+#connect{border-color:#344958;color:var(--mint)}
+#source{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left;font-size:12px}
+#folderPath{width:100%;font:13px monospace;border:1px solid #485e72;border-radius:6px;padding:12px;background:var(--bg);color:var(--white)}
+#folderPath:focus{outline:2px solid var(--mint)}
+#folderForm p{color:var(--quiet)}#folderForm #folderWarning{color:#ffb5ab}
+#folderForm code{color:var(--white)}
+@media(max-width:680px){:root{--head:98px}header{flex-wrap:wrap;gap:6px;padding-block:6px}header nav{order:3;margin-left:0}#connect{margin-left:auto}header #capture{width:auto;margin-left:auto;order:4}}
