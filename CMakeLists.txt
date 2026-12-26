@@ -25,7 +25,7 @@ install(PROGRAMS scripts/dashboard DESTINATION lib/${PROJECT_NAME})
 install(FILES package.json server.js config.js discover.py discovery.js model.js history.js sample.js
   DESTINATION ${DEST})
 install(DIRECTORY public "${APP}/node_modules" DESTINATION ${DEST})
-install(FILES README.md DESTINATION share/${PROJECT_NAME})
+install(FILES README.md GUIDE.md DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   enable_testing()

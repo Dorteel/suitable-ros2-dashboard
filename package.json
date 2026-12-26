@@ -10,7 +10,7 @@
   "bin": { "suitable-ros2-dashboard": "server.js" },
   "files": [
     "server.js", "config.js", "history.js", "model.js", "sample.js",
-    "discovery.js", "discover.py", "public/"
+    "discovery.js", "discover.py", "public/", "GUIDE.md"
   ],
   "scripts": {
     "start": "node server.js",
