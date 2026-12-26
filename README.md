@@ -16,4 +16,4 @@ Open [the dashboard](http://127.0.0.1:4177/), select **Example** and press **▶
 
 ## Starting prompt
 
-Open a fresh clone of [suitable-ros2](https://github.com/Dorteel/suitable-ros2) in a new agent session. When the robot and ROS 2 are ready, paste the contents of the clone’s [init.md](https://github.com/Dorteel/suitable-ros2/blob/main/init.md) as the first message.
+Open a fresh clone of [suitable-ros2](https://github.com/Dorteel/suitable-ros2) in a new agent session. When the robot and ROS 2 are ready, paste the contents of the clone’s [prompt.md](https://github.com/Dorteel/suitable-ros2/blob/main/prompt.md) as the first message.
