@@ -44,9 +44,9 @@
 </main>
 <dialog id="folderDialog" aria-labelledby="folderTitle">
  <form id="folderForm">
-  <div><h2 id="folderTitle">Connect a game folder</h2><button id="cancelFolder" type="button" aria-label="Close folder dialog">×</button></div>
-  <p>Paste the full path to the game or its <code>submission</code> folder on this computer.</p>
-  <input id="folderPath" type="text" aria-label="Game folder path" placeholder="/home/user/suitable-ros2-locobuky-claude-opus" autocomplete="off" required>
+  <div><h2 id="folderTitle">Connect an experiment folder</h2><button id="cancelFolder" type="button" aria-label="Close folder dialog">×</button></div>
+  <p>Paste the full path to the agent workspace or its <code>submission</code> folder on this computer.</p>
+  <input id="folderPath" type="text" aria-label="Experiment folder path" placeholder="/home/user/suitable-ros2-locobuky-run-01" autocomplete="off" required>
   <p id="folderWarning" role="alert" hidden></p>
   <p>Live updates use <code>room.ply</code> and <code>knowledge.ttl</code>. Each update appears after the agent writes <code>ready</code>. Switching folders changes the live source for all tabs on this server.</p>
   <div><button class="accent" type="submit">Connect and follow</button></div>

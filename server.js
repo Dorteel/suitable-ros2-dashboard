@@ -28,7 +28,7 @@ function connect(folder){
   if(typeof folder!=='string'||!path.isAbsolute(folder))throw Error('Paste an absolute folder path on this workstation.');
   let dir=path.resolve(folder);
   if(path.basename(dir)!=='submission')dir=path.join(dir,'submission');
-  if(!fs.existsSync(dir)||!fs.lstatSync(dir).isDirectory())throw Error('No submission directory here. Check the game folder.');
+  if(!fs.existsSync(dir)||!fs.lstatSync(dir).isDirectory())throw Error('No submission directory here. Check the experiment folder.');
   dir=fs.realpathSync(dir);
   for(const name of ['room.ply','knowledge.ttl']){
     const file=path.join(dir,name);

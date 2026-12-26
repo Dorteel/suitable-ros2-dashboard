@@ -31,7 +31,7 @@ ros2 run suitable_ros2_dashboard dashboard
 
 ## Watch an experiment
 
-Click **Connect folder**, paste the absolute path of the game workspace or its `submission` directory and click **Connect and follow**. The header shows the watched path. Both files must exist. This changes every tab on this server. Each folder keeps a separate history. Restart with the same command line paths to restore a specific archive.
+Click **Connect folder**, paste the absolute path of the agent workspace or its `submission` directory and click **Connect and follow**. The header shows the watched path. Both files must exist. This changes every tab on this server. Each folder keeps a separate history. Restart with the same command line paths to restore a specific archive.
 
 **Live run** follows the latest valid pair. Moving the slider pauses following. **Latest** resumes it. A warning appears for missing files or changes waiting for a ready marker.
 

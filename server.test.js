@@ -53,7 +53,7 @@ test('switch live source, follow checkpoints and reject a broken connection',{ti
     cwd:new URL('.',import.meta.url),env:{...process.env,XDG_STATE_HOME:root},stdio:['ignore','pipe','inherit']});
   t.after(()=>child.kill());
   await once(child.stdout,'data');
-  const url='http://127.0.0.1:'+port,dir=path.join(root,'game folder','submission');
+  const url='http://127.0.0.1:'+port,dir=path.join(root,'experiment folder','submission');
   const connect=(folder,origin=url)=>fetch(url+'/connect',{method:'POST',
     headers:{origin,'X-Suit-Up':'snapshot'},body:JSON.stringify({folder})});
   const read=async()=>await (await fetch(url+'/history')).json();
