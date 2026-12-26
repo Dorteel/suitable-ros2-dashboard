@@ -1,0 +1,11 @@
+node_modules/
+history/
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tgz
+submission/
+.env
